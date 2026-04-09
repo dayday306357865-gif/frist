@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment and local config
+.env
+.env.*
+!.env.example
+
+# Runtime and local state
+*.db
+*.sqlite
+*.sqlite3
+storage/
+.run/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Frontend
+frontend/node_modules/
+
+# IDE/editor
+.idea/
+.vscode/
+*.swp
+*.swo

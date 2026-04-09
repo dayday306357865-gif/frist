@@ -1,0 +1,228 @@
+{
+  "info": {
+    "name": "BiaoYue Multi-Agent API",
+    "_postman_id": "0bcf43ac-3a4a-4e95-964f-f44974299af8",
+    "description": "MVP API collection for tender analysis, contract generation and audit",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Upsert Company Parameter",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/company-parameters",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "company-parameters"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"domain\": \"presales\",\n  \"param_key\": \"gross_margin_floor\",\n  \"param_value\": \"0.30\",\n  \"source\": \"finance_policy_2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Knowledge Chunk",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/knowledge/chunks",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "knowledge",
+            "chunks"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source_type\": \"history_contract\",\n  \"source_id\": \"contract_2024_07\",\n  \"chunk_text\": \"某政务云项目付款方式：30%预付款，40%中期验收，30%终验后支付。\",\n  \"metadata\": {\n    \"industry\": \"government\",\n    \"region\": \"CN\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Bid (Upload)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bids",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bids"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "project_name",
+              "value": "智慧政务平台建设",
+              "type": "text"
+            },
+            {
+              "key": "customer_name",
+              "value": "某市大数据局",
+              "type": "text"
+            },
+            {
+              "key": "tender_file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Parse Bid",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bids/{{bid_id}}/parse",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bids",
+            "{{bid_id}}",
+            "parse"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Analyze Bid",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/bids/{{bid_id}}/analyze",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "bids",
+            "{{bid_id}}",
+            "analyze"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Generate Contract",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/contracts/generate",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "contracts",
+            "generate"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bid_id\": \"{{bid_id}}\",\n  \"template_id\": \"tpl_sales_v3\",\n  \"special_requirements\": [\"验收需第三方测评报告\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "Audit Contract",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/contracts/{{contract_id}}/audit",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "contracts",
+            "{{contract_id}}",
+            "audit"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Task",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/tasks/{{task_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tasks",
+            "{{task_id}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "bid_id",
+      "value": ""
+    },
+    {
+      "key": "contract_id",
+      "value": ""
+    },
+    {
+      "key": "task_id",
+      "value": ""
+    }
+  ]
+}

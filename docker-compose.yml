@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: biaoyue-db
+    environment:
+      POSTGRES_USER: biaoyue
+      POSTGRES_PASSWORD: biaoyue
+      POSTGRES_DB: biaoyue
+    ports:
+      - "5432:5432"
+    volumes:
+      - biaoyue_pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: biaoyue-api
+    environment:
+      DATABASE_URL: postgresql+psycopg://biaoyue:biaoyue@db:5432/biaoyue
+      STORAGE_DIR: /app/storage
+      RAG_TOP_K: 5
+    volumes:
+      - ./storage:/app/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: biaoyue-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  biaoyue_pgdata:
